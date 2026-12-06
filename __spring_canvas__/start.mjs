@@ -1,0 +1,10 @@
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const root = process.cwd();
+process.env.HOME = path.join(root, "__spring_canvas__", "home");
+process.env.XDG_CONFIG_HOME = process.env.HOME;
+process.env.SUPABASE_DATABASE_URL = "https://preview.supabase.co";
+process.env.SUPABASE_ANON_KEY = "preview-anon-key";
+const port = process.env.PORT || "4321";
+process.argv = [process.argv[0], path.join(root, "node_modules/astro/astro.js"), "dev", "--port", port, "--host", "127.0.0.1"];
+await import(pathToFileURL(path.join(root, "node_modules/astro/astro.js")).href);
